@@ -552,6 +552,7 @@ where
                 ValuesInner::alias(vs, first.data.hasher())
             })
         }));
+        self.meta = first.meta.clone();
         self.ready = true;
     }
 }

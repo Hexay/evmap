@@ -579,6 +579,18 @@ fn with_meta() {
 }
 
 #[test]
+fn set_meta_before_first_publish() {
+    let (mut w, r) = evmap::Options::default()
+        .with_meta(42)
+        .construct::<usize, usize>();
+    w.set_meta(43);
+    for _ in 0..4 {
+        w.publish();
+        assert_eq!(r.meta().map(|m| *m), Some(43));
+    }
+}
+
+#[test]
 fn map_into() {
     let (mut w, r) = evmap::new();
     w.insert(1, "a");
